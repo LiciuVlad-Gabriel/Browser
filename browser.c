@@ -65,7 +65,7 @@ struct page *create_page(int id, char *url, char *description)
     if (nou == NULL)
         return NULL;
     nou->id = id;
-    //am folosit strncpy in loc de strcpy ca sa fiu sigur ca functioneaza chiar si daca nu are \0
+    // am folosit strncpy in loc de strcpy ca sa fiu sigur ca functioneaza chiar si daca nu are \0
     strncpy(nou->url, url, 50);
     nou->url[49] = '\0';
 
@@ -325,7 +325,7 @@ int main()
     for (int i = 1; i <= nrpag; i++)
     {
         fscanf(in, "%d", &pages[i].id);
-        fgetc(in); //scap din buffer de \n 
+        fgetc(in); // scap din buffer de \n
         fgets(pages[i].url, 50, in);
         // pun la final la url \0
         pages[i].url[strlen(pages[i].url) - 1] = '\0';
